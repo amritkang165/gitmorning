@@ -50,7 +50,11 @@ struct TrendHistoryTests {
         case .invalidDate:
             data = try historyData([day("not-a-day", ["a/one": 1])])
         }
-        #expect(throws: (any Error).self) {
+        let expected: SnapshotError = switch scenario {
+        case .unsupportedVersion: .unsupportedVersion
+        default: .invalidSnapshot
+        }
+        #expect(throws: expected) {
             _ = try TrendHistory.decode(data, language: "all")
         }
     }
